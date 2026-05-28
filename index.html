@@ -19,10 +19,10 @@
             --font-family: 'Courier New', Courier, monospace;
         }
 
-        /* UNLOCKED THEME VARIANTS */
+        /* 10 UNLOCKED THEME VARIANTS */
         body.theme-matrix {
-            --bg-gradient: linear-gradient(135deg, #051607 0%, #000000 100%);
-            --panel-bg: rgba(10, 25, 12, 0.75);
+            --bg-gradient: repeating-linear-gradient(180deg, #051607, #051607 2px, #000000 2px, #000000 4px);
+            --panel-bg: rgba(10, 25, 12, 0.85);
             --border-glow: rgba(0, 255, 70, 0.4);
             --accent-primary: #00ff46;
             --accent-secondary: #a3ff00;
@@ -32,9 +32,9 @@
         }
 
         body.theme-arcade {
-            --bg-gradient: linear-gradient(135deg, #1f1402 0%, #080500 100%);
-            --panel-bg: rgba(38, 26, 4, 0.75);
-            --border-glow: rgba(ff, a6, 0, 0.4);
+            --bg-gradient: radial-gradient(circle at center, #2b1d07 0%, #080500 100%);
+            --panel-bg: rgba(38, 26, 4, 0.8);
+            --border-glow: rgba(255, 166, 0, 0.4);
             --accent-primary: #ffa600;
             --accent-secondary: #ff4500;
             --accent-tertiary: #ffff00;
@@ -43,7 +43,7 @@
         }
 
         body.theme-space {
-            --bg-gradient: linear-gradient(135deg, #020b1a 0%, #000207 100%);
+            --bg-gradient: radial-gradient(circle at top right, #1a0b2e 0%, #020b1a 40%, #000207 100%);
             --panel-bg: rgba(5, 19, 41, 0.75);
             --border-glow: rgba(0, 140, 255, 0.4);
             --accent-primary: #008cff;
@@ -53,6 +53,74 @@
             --glow-radius: 0 0 15px rgba(0, 140, 255, 0.6);
         }
 
+        body.theme-cyberpunk {
+            --bg-gradient: linear-gradient(45deg, #000000 25%, #222200 25%, #222200 50%, #000000 50%, #000000 75%, #222200 75%, #222200 100%);
+            background-size: 40px 40px;
+            --panel-bg: rgba(0, 0, 0, 0.85);
+            --border-glow: rgba(255, 255, 0, 0.6);
+            --accent-primary: #ffff00;
+            --accent-secondary: #ff0055;
+            --accent-tertiary: #00ffff;
+            --text-muted: #aaaa00;
+            --glow-radius: 0 0 15px rgba(255, 255, 0, 0.6);
+        }
+
+        body.theme-vaporwave {
+            --bg-gradient: linear-gradient(180deg, #ff9a9e 0%, #fecfef 50%, #a1c4fd 100%);
+            --panel-bg: rgba(255, 255, 255, 0.15);
+            --border-glow: rgba(255, 255, 255, 0.8);
+            --accent-primary: #000000;
+            --accent-secondary: #ff007f;
+            --accent-tertiary: #008cff;
+            --text-main: #222222;
+            --text-muted: #555555;
+            --glow-radius: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        body.theme-crimson {
+            --bg-gradient: radial-gradient(ellipse at center, #3a0000 0%, #0a0000 100%);
+            --panel-bg: rgba(20, 0, 0, 0.8);
+            --border-glow: rgba(255, 0, 0, 0.5);
+            --accent-primary: #ff0000;
+            --accent-secondary: #880000;
+            --accent-tertiary: #ffaa00;
+            --text-muted: #884444;
+            --glow-radius: 0 0 20px rgba(255, 0, 0, 0.8);
+        }
+
+        body.theme-abyss {
+            --bg-gradient: linear-gradient(180deg, #001f3f 0%, #000814 100%);
+            --panel-bg: rgba(0, 15, 30, 0.7);
+            --border-glow: rgba(0, 255, 204, 0.4);
+            --accent-primary: #00ffcc;
+            --accent-secondary: #0077ff;
+            --accent-tertiary: #00aaff;
+            --text-muted: #4488aa;
+            --glow-radius: 0 0 15px rgba(0, 255, 204, 0.6);
+        }
+
+        body.theme-toxic {
+            --bg-gradient: linear-gradient(135deg, #111111 0%, #0a1f0a 100%);
+            --panel-bg: rgba(10, 20, 10, 0.8);
+            --border-glow: rgba(153, 255, 51, 0.5);
+            --accent-primary: #99ff33;
+            --accent-secondary: #cc00ff;
+            --accent-tertiary: #33ffcc;
+            --text-muted: #558855;
+            --glow-radius: 0 0 15px rgba(153, 255, 51, 0.6);
+        }
+
+        body.theme-monochrome {
+            --bg-gradient: repeating-linear-gradient(0deg, #111111, #111111 2px, #222222 2px, #222222 4px);
+            --panel-bg: rgba(0, 0, 0, 0.9);
+            --border-glow: rgba(255, 255, 255, 0.4);
+            --accent-primary: #ffffff;
+            --accent-secondary: #bbbbbb;
+            --accent-tertiary: #777777;
+            --text-muted: #888888;
+            --glow-radius: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -60,14 +128,27 @@
             user-select: none;
         }
 
+        /* CUSTOM SCROLLBAR FOR SIDEBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-primary);
+            border-radius: 4px;
+        }
+
         body {
             background: var(--bg-gradient);
             color: var(--text-main);
             font-family: var(--font-family);
-            min-height: 100vh;
-            overflow-x: hidden;
+            height: 100vh;
+            overflow: hidden;
             display: grid;
-            grid-template-columns: 1fr 340px;
+            grid-template-columns: 1fr 360px;
             grid-template-rows: auto 1fr;
             gap: 20px;
             padding: 20px;
@@ -82,7 +163,7 @@
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--border-glow);
             border-radius: 16px;
-            padding: 20px;
+            padding: 15px 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -108,9 +189,9 @@
         }
 
         .stat-box {
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 20px;
             border-radius: 8px;
             text-align: center;
         }
@@ -139,17 +220,17 @@
             display: flex;
             flex-direction: column;
             gap: 20px;
+            height: 100%;
         }
 
-        /* THE LIVE SOUND PORTRAIT CANVAS */
         .canvas-container {
             position: relative;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.6);
             border: 1px solid var(--border-glow);
             border-radius: 16px;
             flex-grow: 1;
-            min-height: 380px;
             overflow: hidden;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
         }
 
         #portraitCanvas {
@@ -161,13 +242,12 @@
             display: block;
         }
 
-        /* GAME MODE & TARGET INTERFACE */
         .game-overlay {
             position: absolute;
             top: 20px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(0, 0, 0, 0.75);
+            background: rgba(0, 0, 0, 0.85);
             border: 2px dashed var(--accent-primary);
             padding: 15px 40px;
             border-radius: 12px;
@@ -200,7 +280,6 @@
             color: var(--accent-primary);
         }
 
-        /* HARDWARE SYNTH HUD */
         .synth-hud {
             background: var(--panel-bg);
             backdrop-filter: blur(12px);
@@ -213,7 +292,7 @@
         }
 
         .hud-module {
-            background: rgba(0, 0, 0, 0.25);
+            background: rgba(0, 0, 0, 0.3);
             padding: 10px;
             border-radius: 8px;
             border-left: 3px solid var(--accent-secondary);
@@ -232,7 +311,6 @@
             color: var(--text-main);
         }
 
-        /* RETRO INTERACTIVE VISUAL KEYBOARD */
         .keyboard-container {
             background: var(--panel-bg);
             backdrop-filter: blur(12px);
@@ -254,8 +332,8 @@
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
             color: var(--text-muted);
-            padding: 12px 0;
-            width: 42px;
+            padding: 10px 0;
+            width: 40px;
             text-align: center;
             border-radius: 6px;
             font-size: 12px;
@@ -263,22 +341,23 @@
             transition: all 0.1s ease;
         }
 
-        .key.space {
-            width: 240px;
-        }
+        .key.space { width: 240px; }
 
         .key.active-press {
             background: var(--accent-primary);
-            color: white;
+            color: var(--panel-bg); /* Contrast */
             box-shadow: var(--glow-radius);
             transform: scale(0.92);
         }
 
-        /* SIDEBAR PANEL (SHOP & GAME CONTROL) */
+        /* SIDEBAR PANEL (SHOP & LEADERBOARD) */
         aside {
             display: flex;
             flex-direction: column;
             gap: 20px;
+            overflow-y: auto;
+            padding-right: 10px;
+            height: 100%;
         }
 
         .aside-panel {
@@ -288,22 +367,25 @@
             border-radius: 16px;
             padding: 20px;
             box-shadow: var(--glow-radius);
+            flex-shrink: 0;
         }
 
         .panel-heading {
-            font-size: 16px;
+            font-size: 14px;
             margin-bottom: 15px;
             letter-spacing: 1px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             padding-bottom: 8px;
             color: var(--accent-secondary);
             text-shadow: 0 0 5px rgba(0, 240, 255, 0.3);
+            display: flex;
+            justify-content: space-between;
         }
 
         .btn-primary {
-            background: linear-gradient(90deg, var(--accent-primary) 0%, #ff00c8 100%);
+            background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
             border: none;
-            color: white;
+            color: #000;
             width: 100%;
             padding: 14px;
             border-radius: 8px;
@@ -315,52 +397,45 @@
             transition: transform 0.2s, opacity 0.2s;
         }
 
-        .btn-primary:active {
-            transform: scale(0.98);
-        }
+        .btn-primary:active { transform: scale(0.98); }
+        .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
 
-        .btn-primary:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        /* SHOP ITEMS LAYOUT */
+        /* SHOP STYLES */
         .shop-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
         }
 
         .shop-item {
-            background: rgba(0, 0, 0, 0.3);
+            background: rgba(0, 0, 0, 0.4);
             border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 10px;
-            padding: 12px;
+            border-radius: 8px;
+            padding: 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .item-details h4 {
-            font-size: 13px;
-            margin-bottom: 2px;
-        }
-
-        .item-details p {
-            font-size: 10px;
-            color: var(--text-muted);
-        }
+        .item-details h4 { font-size: 12px; margin-bottom: 2px; }
+        .item-details p { font-size: 9px; color: var(--text-muted); }
 
         .btn-shop {
-            background: #231b42;
+            background: rgba(0,0,0,0.5);
             border: 1px solid var(--accent-secondary);
             color: var(--text-main);
-            padding: 6px 12px;
+            padding: 6px 10px;
             border-radius: 6px;
-            font-size: 11px;
+            font-size: 10px;
             font-family: var(--font-family);
             cursor: pointer;
             transition: all 0.2s;
+            min-width: 75px;
+        }
+
+        .btn-shop:hover:not(:disabled) {
+            background: var(--accent-secondary);
+            color: #000;
         }
 
         .btn-shop.unlocked {
@@ -369,25 +444,40 @@
         }
 
         .btn-shop.equipped {
-            background: var(--accent-secondary);
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
             color: #000;
             font-weight: bold;
         }
 
-        /* AUDIO WARNING NOTICE */
-        .audio-prompt {
-            position: absolute;
-            bottom: 15px;
-            right: 15px;
-            font-size: 10px;
-            color: var(--accent-secondary);
-            background: rgba(0,0,0,0.6);
-            padding: 4px 8px;
+        /* LEADERBOARD STYLES */
+        .leaderboard-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        .lb-entry {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(0,0,0,0.3);
+            padding: 6px 10px;
             border-radius: 4px;
-            pointer-events: none;
+            font-size: 11px;
+            border-left: 2px solid transparent;
         }
 
-        /* ANIMATION DECLARATIONS */
+        .lb-entry.player-rank {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 2px solid var(--accent-primary);
+            font-weight: bold;
+            color: var(--accent-primary);
+        }
+
+        .lb-rank { color: var(--text-muted); width: 20px; }
+        .lb-name { flex-grow: 1; padding-left: 10px;}
+        .lb-score { color: var(--accent-tertiary); font-family: monospace; }
+
         @keyframes pulse-border {
             0% { border-color: var(--accent-primary); }
             50% { border-color: var(--accent-secondary); }
@@ -400,7 +490,7 @@
     <header>
         <div class="branding">
             <h1>MELO CRAFT</h1>
-            <p>v2.0 // Real-time 8-Bit Audio Synthesis Engine</p>
+            <p>Covert Keys to Melody</p>
         </div>
         <div class="global-stats">
             <div class="stat-box">
@@ -408,7 +498,7 @@
                 <div class="stat-value coins-val" id="coinCount">0</div>
             </div>
             <div class="stat-box">
-                <div class="stat-label">High Score</div>
+                <div class="stat-label">Personal Best</div>
                 <div class="stat-value" id="highScore">0</div>
             </div>
         </div>
@@ -421,9 +511,7 @@
                 <div class="target-word" id="targetWordDisplay">START</div>
                 <div class="game-timer" id="timerDisplay">Time Left: 30s</div>
             </div>
-            
             <canvas id="portraitCanvas"></canvas>
-            <div class="audio-prompt">⚠️ Press any key to activate synthesized audio output</div>
         </div>
 
         <div class="synth-hud">
@@ -473,59 +561,34 @@
             <button class="btn-primary" id="btnStartGame">START TIME ATTACK</button>
         </div>
 
-        <div class="aside-panel" style="flex-grow: 1;">
+        <div class="aside-panel">
+            <h3 class="panel-heading">Global Ranking <span>LIVE</span></h3>
+            <div class="leaderboard-list" id="leaderboardList">
+                </div>
+        </div>
+
+        <div class="aside-panel">
             <h3 class="panel-heading">Visual Theme ROMs</h3>
-            <div class="shop-list">
-                <div class="shop-item">
-                    <div class="item-details">
-                        <h4>Neon Synthwave</h4>
-                        <p>Stock system config</p>
-                    </div>
-                    <button class="btn-shop equipped" data-theme="synthwave" id="shop-synthwave">EQUIPPED</button>
+            <div class="shop-list" id="shopContainer">
                 </div>
-                <div class="shop-item">
-                    <div class="item-details">
-                        <h4>Matrix Overdrive</h4>
-                        <p>Cost: 50 Coins</p>
-                    </div>
-                    <button class="btn-shop" data-theme="matrix" id="shop-matrix">BUY 50</button>
-                </div>
-                <div class="shop-item">
-                    <div class="item-details">
-                        <h4>Arcade Gold</h4>
-                        <p>Cost: 120 Coins</p>
-                    </div>
-                    <button class="btn-shop" data-theme="arcade" id="shop-arcade">BUY 120</button>
-                </div>
-                <div class="shop-item">
-                    <div class="item-details">
-                        <h4>Deep Space</h4>
-                        <p>Cost: 250 Coins</p>
-                    </div>
-                    <button class="btn-shop" data-theme="space" id="shop-space">BUY 250</button>
-                </div>
-            </div>
         </div>
     </aside>
 
     <script>
-        // WORD DICTIONARY GENERATOR FOR SPEED & ACCURACY GAME RUNTIME
         const GAME_WORDS = [
             'SYNTH', 'WAVE', 'AUDIO', 'MELODY', 'PORTRAIT', 'CHIPTUNE', 
             'BEAT', '8BIT', 'RHYTHM', 'OCTAVE', 'OSCILLATOR', 'GLITCH', 
-            'MATRIX', 'CYBER', 'ARCADE', 'CRAFT', 'PENTATONIC', 'CONTEXT'
+            'MATRIX', 'CYBER', 'ARCADE', 'CRAFT', 'PENTATONIC', 'CONTEXT',
+            'OVERRIDE', 'TERMINAL', 'VAPOR', 'NEON', 'ABYSS', 'TOXIC'
         ];
 
-        // STRICT PENTATONIC AUDIO CHANNELS FOR CONSTANT DIATONIC HARMONY
-        // Formulated mathematically to reflect exact Hz parameters of retro sound processors
         const PENTATONIC_SCALE = [
-            130.81, 146.83, 164.81, 196.00, 220.00, // Octave 3 (Bass/Mids)
-            261.63, 293.66, 329.63, 392.00, 440.00, // Octave 4 (Melody Lead)
-            523.25, 587.33, 659.25, 783.99, 880.00, // Octave 5 (High Lead)
-            1046.50, 1174.66, 1318.51, 1567.98, 1760.00 // Octave 6 (Chimes)
+            130.81, 146.83, 164.81, 196.00, 220.00, 
+            261.63, 293.66, 329.63, 392.00, 440.00, 
+            523.25, 587.33, 659.25, 783.99, 880.00, 
+            1046.50, 1174.66, 1318.51, 1567.98, 1760.00
         ];
 
-        // CENTRAL RUNTIME LOCAL STORAGE EMULATOR STATE
         let state = {
             coins: 0,
             highScore: 0,
@@ -533,17 +596,32 @@
             currentTheme: 'synthwave'
         };
 
-        // SHOP ARTIFACT TRANSACTION DATABASE
+        // EXPANDED DB WITH HIGH COSTS & SYNTHWAVE INCLUDED
         const SHOP_DB = {
-            matrix: { cost: 50, label: 'Matrix Overdrive' },
-            arcade: { cost: 120, label: 'Arcade Gold' },
-            space: { cost: 250, label: 'Deep Space' }
+            synthwave: { cost: 0, label: 'Neon Synthwave' },
+            matrix:    { cost: 500, label: 'Matrix Overdrive' },
+            arcade:    { cost: 1200, label: 'Arcade Gold' },
+            space:     { cost: 2500, label: 'Deep Space' },
+            cyberpunk: { cost: 4000, label: 'Cyberpunk City' },
+            vaporwave: { cost: 6000, label: 'Vaporwave Sunset' },
+            crimson:   { cost: 8500, label: 'Crimson Nightmare' },
+            abyss:     { cost: 12000, label: 'Ocean Depths' },
+            toxic:     { cost: 16000, label: 'Toxic Wasteland' },
+            monochrome:{ cost: 25000, label: 'Monochrome CRT' }
         };
 
-        // AUDIO ENGINE MANAGEMENT HARDWARE POINTERS
+        // DUMMY LEADERBOARD SCORES
+        const DUMMY_RIVALS = [
+            { name: "CRASH_OVR", score: 18500 },
+            { name: "ACID_BURN", score: 15200 },
+            { name: "ZERO_COOL", score: 12150 },
+            { name: "LORD_NICON", score: 9400 },
+            { name: "SYS_ADMIN", score: 6300 },
+            { name: "NEO_8BIT", score: 4500 },
+            { name: "GHOST_INT", score: 2100 }
+        ];
+
         let audioCtx = null;
-        
-        // MINI GAME VARIABLE CONTROLLER STATE
         let gameActive = false;
         let gameScore = 0;
         let gameTimeLeft = 30;
@@ -552,40 +630,37 @@
         let currentInputIndex = 0;
         let scoreMultiplier = 1.0;
 
-        // CANVAS GRAPHICS VISUAL ENGINE INITIALIZATION
         const canvas = document.getElementById('portraitCanvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
 
-        // INITIALIZATION AND REGISTRATION LIFECYCLE
         window.addEventListener('DOMContentLoaded', () => {
             loadStateFromROM();
             setupCanvasSize();
             animateCanvasLoop();
+            buildShopHTML();
             renderShopInterface();
+            renderLeaderboard();
             applyThemeLayout(state.currentTheme);
         });
 
         window.addEventListener('resize', setupCanvasSize);
 
-        // PERSISTENCE ENGINE ACCESS LAYER (LOCAL STORAGE)
         function loadStateFromROM() {
-            if (localStorage.getItem('melocraft_coins')) {
-                state.coins = parseInt(localStorage.getItem('melocraft_coins')) || 0;
-                state.highScore = parseInt(localStorage.getItem('melocraft_highScore')) || 0;
-                state.unlockedThemes = JSON.parse(localStorage.getItem('melocraft_themes')) || ['synthwave'];
-                state.currentTheme = localStorage.getItem('melocraft_currentTheme') || 'synthwave';
-            } else {
-                saveStateToROM(); // Write defaults
+            if (localStorage.getItem('melocraft_coins_v3')) {
+                state.coins = parseInt(localStorage.getItem('melocraft_coins_v3')) || 0;
+                state.highScore = parseInt(localStorage.getItem('melocraft_highScore_v3')) || 0;
+                state.unlockedThemes = JSON.parse(localStorage.getItem('melocraft_themes_v3')) || ['synthwave'];
+                state.currentTheme = localStorage.getItem('melocraft_currentTheme_v3') || 'synthwave';
             }
             updateStatDisplays();
         }
 
         function saveStateToROM() {
-            localStorage.setItem('melocraft_coins', state.coins);
-            localStorage.setItem('melocraft_highScore', state.highScore);
-            localStorage.setItem('melocraft_themes', JSON.stringify(state.unlockedThemes));
-            localStorage.setItem('melocraft_currentTheme', state.currentTheme);
+            localStorage.setItem('melocraft_coins_v3', state.coins);
+            localStorage.setItem('melocraft_highScore_v3', state.highScore);
+            localStorage.setItem('melocraft_themes_v3', JSON.stringify(state.unlockedThemes));
+            localStorage.setItem('melocraft_currentTheme_v3', state.currentTheme);
         }
 
         function updateStatDisplays() {
@@ -593,25 +668,19 @@
             document.getElementById('highScore').textContent = state.highScore;
         }
 
-        // CANVAS HANDLING ARCHITECTURE
         function setupCanvasSize() {
             const rect = canvas.parentElement.getBoundingClientRect();
             canvas.width = rect.width;
             canvas.height = rect.height;
         }
 
-        // GENERATIVE DOM AND GRAPHICS VISUAL ENGINE LOOP
         function animateCanvasLoop() {
-            // Apply slight trace alpha decay to produce dynamic trails
-            ctx.fillStyle = 'rgba(10, 6, 20, 0.15)';
-            // Dynamic theme tracing color interpolation overrides
-            if (state.currentTheme === 'matrix') ctx.fillStyle = 'rgba(0, 5, 1, 0.15)';
-            if (state.currentTheme === 'arcade') ctx.fillStyle = 'rgba(15, 10, 0, 0.15)';
-            if (state.currentTheme === 'space') ctx.fillStyle = 'rgba(2, 5, 15, 0.15)';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+            if (state.currentTheme === 'vaporwave') ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+            if (state.currentTheme === 'monochrome') ctx.fillStyle = 'rgba(10, 10, 10, 0.2)';
             
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Render and decay active audio visual particles
             for (let i = particles.length - 1; i >= 0; i--) {
                 let p = particles[i];
                 p.radius += p.velocity;
@@ -624,20 +693,37 @@
 
                 ctx.save();
                 ctx.globalAlpha = p.alpha;
-                ctx.shadowBlur = 15;
+                ctx.shadowBlur = 10;
                 ctx.shadowColor = p.color;
+                ctx.strokeStyle = p.color;
+                ctx.fillStyle = p.color;
+                ctx.lineWidth = 2;
                 
-                if (p.style === 'ring') {
-                    ctx.strokeStyle = p.color;
-                    ctx.lineWidth = 3;
+                ctx.translate(p.x, p.y);
+                if (p.rotation) {
+                    p.rotation += 0.05;
+                    ctx.rotate(p.rotation);
+                }
+
+                // DYNAMIC THEME SHAPES
+                if (p.shape === 'ring') {
+                    ctx.beginPath(); ctx.arc(0, 0, p.radius, 0, Math.PI * 2); ctx.stroke();
+                } else if (p.shape === 'square') {
+                    ctx.strokeRect(-p.radius, -p.radius, p.radius*2, p.radius*2);
+                } else if (p.shape === 'dot') {
+                    ctx.beginPath(); ctx.arc(0, 0, p.radius * 0.5, 0, Math.PI * 2); ctx.fill();
+                } else if (p.shape === 'triangle') {
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.moveTo(0, -p.radius);
+                    ctx.lineTo(p.radius, p.radius);
+                    ctx.lineTo(-p.radius, p.radius);
+                    ctx.closePath();
                     ctx.stroke();
-                } else {
-                    ctx.fillStyle = p.color;
+                } else if (p.shape === 'line') {
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.radius * 0.5, 0, Math.PI * 2);
-                    ctx.fill();
+                    ctx.moveTo(-p.radius, 0);
+                    ctx.lineTo(p.radius, 0);
+                    ctx.stroke();
                 }
                 ctx.restore();
             }
@@ -645,78 +731,72 @@
             requestAnimationFrame(animateCanvasLoop);
         }
 
-        function deployVisualParticle(keyStr, type) {
-            // Calculate spatial anchor point coordinates based on keyboard row locations
+        function deployVisualParticle(keyStr, waveType) {
             let x = Math.random() * canvas.width;
             let y = Math.random() * canvas.height;
             
-            // Map keys to specific programmatic regions if found on screen keyboard elements
             const visualKeyNode = document.querySelector(`.key[data-key="${keyStr.toLowerCase()}"]`);
             if (visualKeyNode) {
                 const rect = visualKeyNode.getBoundingClientRect();
                 const containerRect = canvas.getBoundingClientRect();
                 x = (rect.left + rect.width / 2) - containerRect.left;
-                y = containerRect.height - 40 + (Math.random() * 20 - 10);
+                y = containerRect.height - 40;
             }
 
-            // Determine accent colors dynamically derived from system variables
             const styles = getComputedStyle(document.body);
-            const col1 = styles.getPropertyValue('--accent-primary').trim();
-            const col2 = styles.getPropertyValue('--accent-secondary').trim();
-            const col3 = styles.getPropertyValue('--accent-tertiary').trim();
-            const chosenColor = [col1, col2, col3][Math.floor(Math.random() * 3)];
+            const cols = [
+                styles.getPropertyValue('--accent-primary').trim(),
+                styles.getPropertyValue('--accent-secondary').trim(),
+                styles.getPropertyValue('--accent-tertiary').trim()
+            ];
+            const chosenColor = cols[Math.floor(Math.random() * cols.length)];
 
-            // Deploy Primary Expansive Waves
+            // Map theme to particle shape
+            let primaryShape = 'ring';
+            if(state.currentTheme === 'matrix') primaryShape = 'square';
+            if(state.currentTheme === 'vaporwave') primaryShape = 'triangle';
+            if(state.currentTheme === 'monochrome') primaryShape = 'line';
+
             particles.push({
-                x: x,
-                y: y,
+                x: x, y: y,
                 radius: 5,
                 velocity: Math.random() * 3 + 2,
                 alpha: 1.0,
                 decay: Math.random() * 0.02 + 0.015,
                 color: chosenColor,
-                style: 'ring'
+                shape: primaryShape,
+                rotation: Math.random() * Math.PI
             });
 
-            // Deploy Secondary Retro Particle Flares
-            for(let k=0; k<5; k++){
+            for(let k=0; k<4; k++){
                 particles.push({
-                    x: x,
-                    y: y - (type === 'sawtooth' ? Math.random() * 80 : 0),
-                    radius: Math.random() * 4 + 2,
-                    velocity: Math.random() * 4 + 1,
+                    x: x + (Math.random()*40 - 20),
+                    y: y + (Math.random()*40 - 20),
+                    radius: Math.random() * 3 + 2,
+                    velocity: Math.random() * 2 + 1,
                     alpha: 1.0,
                     decay: Math.random() * 0.04 + 0.02,
                     color: chosenColor,
-                    style: 'dot'
+                    shape: 'dot'
                 });
             }
         }
 
-        // WEB AUDIO API SIGNAL FLOW GENERATOR (8-BIT SYNTHESIS ENGINE)
         function initAudioEngine() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
         }
 
-        function playRetroChiptune(freq, waveType, isBonusChord = false) {
+        function playRetroChiptune(freq, waveType, isBonus = false) {
             initAudioEngine();
             if (!audioCtx) return;
-
             const now = audioCtx.currentTime;
 
-            if (isBonusChord) {
-                // Deploys a rapid 3-note arpeggiated sound cluster emulating old NES architecture
-                const notes = [freq, freq * 1.25, freq * 1.5, freq * 2.0];
-                notes.forEach((f, idx) => {
+            if (isBonus) {
+                [freq, freq * 1.25, freq * 1.5, freq * 2.0].forEach((f, idx) => {
                     executeOscillatorPipeline(f, waveType, now + (idx * 0.04), 0.15);
                 });
             } else {
-                // Execute standard freestyle sound node pipeline
                 executeOscillatorPipeline(freq, waveType, now, 0.25);
             }
         }
@@ -724,109 +804,83 @@
         function executeOscillatorPipeline(freq, waveType, startTime, duration) {
             const osc = audioCtx.createOscillator();
             const gainNode = audioCtx.createGain();
-
             osc.type = waveType;
             osc.frequency.setValueAtTime(freq, startTime);
 
-            // Genuine 8-bit vibrato envelope logic injection
             if(waveType === 'sawtooth' || waveType === 'square') {
-                osc.frequency.setValueAtTime(freq, startTime);
-                osc.frequency.linearRampToValueAtTime(freq * 1.01, startTime + duration * 0.2);
-                osc.frequency.linearRampToValueAtTime(freq * 0.99, startTime + duration * 0.5);
+                osc.frequency.linearRampToValueAtTime(freq * 1.02, startTime + duration * 0.2);
                 osc.frequency.linearRampToValueAtTime(freq, startTime + duration);
             }
 
-            // Gating amplification stage config
             gainNode.gain.setValueAtTime(0, startTime);
-            gainNode.gain.linearRampToValueAtTime(0.18, startTime + 0.01); 
+            gainNode.gain.linearRampToValueAtTime(0.15, startTime + 0.01); 
             gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
 
             osc.connect(gainNode);
             gainNode.connect(audioCtx.destination);
-
             osc.start(startTime);
             osc.stop(startTime + duration);
         }
 
-        // HARDWARE RECEPTACLE LOGIC FOR INTERACTIVE KEYBOARD
         window.addEventListener('keydown', (e) => {
-            // Avoid text intercept loops if typing fields expand in updates
             if (e.repeat) return;
-
             const keyStr = e.key.toLowerCase();
-            const keyCharStr = e.key;
-
-            // Extract alphanumeric coordinates safely
             if ((keyStr >= 'a' && keyStr <= 'z') || (keyStr >= '0' && keyStr <= '9') || keyStr === ' ') {
                 processActiveKeystroke(keyStr);
             }
         });
 
         function processActiveKeystroke(keyStr) {
-            // Trigger visual glow mapping engine on HUD
             const visualKey = document.querySelector(`.key[data-key="${keyStr}"]`);
             if (visualKey) {
                 visualKey.classList.add('active-press');
                 setTimeout(() => visualKey.classList.remove('active-press'), 120);
             }
 
-            // Compute exact synthesizer structural parameters based on mapped keyboard arrays
-            // Hash layout transforms input to scale index space deterministically
             const charCodeSum = keyStr.charCodeAt(0) || 32;
             const targetScaleIndex = charCodeSum % PENTATONIC_SCALE.length;
             const frequency = PENTATONIC_SCALE[targetScaleIndex];
 
-            // Waveform routing based on mechanical rows configuration
             let waveType = 'sine';
             if ('qwertyuiop'.includes(keyStr)) waveType = 'sawtooth';
             else if ('asdfghjkl'.includes(keyStr)) waveType = 'square';
             else if ('zxcvbnm'.includes(keyStr)) waveType = 'triangle';
-            else waveType = 'sine';
 
-            // Telemetry updates
             document.getElementById('hudFreq').textContent = `${keyStr.toUpperCase()} (${Math.floor(frequency)}Hz)`;
             document.getElementById('hudWave').textContent = waveType.toUpperCase();
 
             let isWordCompletionBonus = false;
 
-            // MINI-GAME ENGINE VALIDATION LOGIC BLOCK
             if (gameActive) {
                 const activeTargetChar = currentTargetWord[currentInputIndex].toLowerCase();
                 if (keyStr === activeTargetChar) {
                     currentInputIndex++;
                     gameScore += Math.floor(10 * scoreMultiplier);
-                    state.coins += 1 * scoreMultiplier;
-                    scoreMultiplier = Math.min(scoreMultiplier + 0.1, 4.0);
+                    state.coins += 2 * Math.floor(scoreMultiplier);
+                    scoreMultiplier = Math.min(scoreMultiplier + 0.1, 5.0);
                     
-                    // Render string matching alterations live
                     renderTargetWordString();
 
-                    // Evaluate matching accuracy completion metrics
                     if (currentInputIndex >= currentTargetWord.length) {
-                        gameScore += 100;
-                        state.coins += 15;
+                        gameScore += 250;
+                        state.coins += 50;
                         isWordCompletionBonus = true;
                         generateNewTargetWord();
                     }
                 } else {
-                    // Impose penalty mechanics on mismatch criteria
                     scoreMultiplier = 1.0;
-                    gameScore = Math.max(0, gameScore - 5);
+                    gameScore = Math.max(0, gameScore - 15);
                 }
                 
-                // Update interface panel displays immediately
                 document.getElementById('hudScore').textContent = gameScore;
                 document.getElementById('hudMult').textContent = `${scoreMultiplier.toFixed(1)}x`;
                 updateStatDisplays();
-                saveStateToROM();
             }
 
-            // Fire real-time visual array elements and trigger acoustic nodes
             deployVisualParticle(keyStr, waveType);
             playRetroChiptune(frequency, waveType, isWordCompletionBonus);
         }
 
-        // CHAMPIONSHIP GAME MODE ENGINE
         document.getElementById('btnStartGame').addEventListener('click', () => {
             initAudioEngine();
             startGameRuntime();
@@ -841,22 +895,17 @@
             document.getElementById('hudMult').textContent = '1.0x';
             document.getElementById('btnStartGame').disabled = true;
             document.getElementById('gameOverlay').classList.add('active');
-            
             generateNewTargetWord();
 
             gameInterval = setInterval(() => {
                 gameTimeLeft--;
                 document.getElementById('timerDisplay').textContent = `Time Left: ${gameTimeLeft}s`;
-
-                if (gameTimeLeft <= 0) {
-                    endGameRuntime();
-                }
+                if (gameTimeLeft <= 0) endGameRuntime();
             }, 1000);
         }
 
         function generateNewTargetWord() {
-            const index = Math.floor(Math.random() * GAME_WORDS.length);
-            currentTargetWord = GAME_WORDS[index];
+            currentTargetWord = GAME_WORDS[Math.floor(Math.random() * GAME_WORDS.length)];
             currentInputIndex = 0;
             renderTargetWordString();
         }
@@ -864,13 +913,10 @@
         function renderTargetWordString() {
             const container = document.getElementById('targetWordDisplay');
             container.innerHTML = '';
-            
             for (let i = 0; i < currentTargetWord.length; i++) {
                 const span = document.createElement('span');
                 span.textContent = currentTargetWord[i];
-                if (i < currentInputIndex) {
-                    span.classList.add('correct');
-                }
+                if (i < currentInputIndex) span.classList.add('correct');
                 container.appendChild(span);
             }
         }
@@ -881,19 +927,65 @@
             document.getElementById('gameOverlay').classList.remove('active');
             document.getElementById('btnStartGame').disabled = false;
 
-            // Parse and record performance metadata to device local storage config
             if (gameScore > state.highScore) {
                 state.highScore = gameScore;
                 alert(`🎮 MULTIPLIER MAXED! New Local High Score Secured: ${gameScore} PTS`);
+                renderLeaderboard(); // Re-render to show new rank
             } else {
-                alert(`🏁 TIME EXPIRED! Run Total: ${gameScore} PTS. Keep practicing rhythm precision.`);
+                alert(`🏁 TIME EXPIRED! Run Total: ${gameScore} PTS. Keep practicing.`);
             }
             
             saveStateToROM();
             updateStatDisplays();
         }
 
-        // COSMETIC THEME SHOP MANAGER MODULE
+        function renderLeaderboard() {
+            const container = document.getElementById('leaderboardList');
+            container.innerHTML = '';
+            
+            // Combine dummy scores with player score
+            let allScores = [...DUMMY_RIVALS];
+            if (state.highScore > 0) {
+                allScores.push({ name: "YOU (LOCAL)", score: state.highScore, isPlayer: true });
+            }
+
+            // Sort descending
+            allScores.sort((a, b) => b.score - a.score);
+
+            // Render top 8
+            allScores.slice(0, 8).forEach((entry, idx) => {
+                const div = document.createElement('div');
+                div.className = `lb-entry ${entry.isPlayer ? 'player-rank' : ''}`;
+                
+                div.innerHTML = `
+                    <span class="lb-rank">#${idx + 1}</span>
+                    <span class="lb-name">${entry.name}</span>
+                    <span class="lb-score">${entry.score}</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function buildShopHTML() {
+            const container = document.getElementById('shopContainer');
+            container.innerHTML = '';
+            
+            Object.keys(SHOP_DB).forEach(themeId => {
+                const item = SHOP_DB[themeId];
+                const div = document.createElement('div');
+                div.className = 'shop-item';
+                div.innerHTML = `
+                    <div class="item-details">
+                        <h4>${item.label}</h4>
+                        <p>${item.cost === 0 ? 'Stock system config' : 'Cost: ' + item.cost + ' Coins'}</p>
+                    </div>
+                    <button class="btn-shop" data-theme="${themeId}" id="shop-${themeId}">...</button>
+                `;
+                container.appendChild(div);
+            });
+            bindShopEvents();
+        }
+
         function renderShopInterface() {
             Object.keys(SHOP_DB).forEach(themeId => {
                 const btn = document.getElementById(`shop-${themeId}`);
@@ -914,40 +1006,37 @@
             });
         }
 
-        document.querySelectorAll('.btn-shop').forEach(button => {
-            button.addEventListener('click', (e) => {
-                const targetTheme = e.target.getAttribute('data-theme');
-                
-                if (state.unlockedThemes.includes(targetTheme)) {
-                    // Handle simple theme transformation routing
-                    state.currentTheme = targetTheme;
-                    applyThemeLayout(targetTheme);
-                } else {
-                    // Run rigorous transaction sequence evaluations
-                    const themeCost = SHOP_DB[targetTheme].cost;
-                    if (state.coins >= themeCost) {
-                        state.coins -= themeCost;
-                        state.unlockedThemes.push(targetTheme);
+        function bindShopEvents() {
+            document.querySelectorAll('.btn-shop').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const targetTheme = e.target.getAttribute('data-theme');
+                    
+                    if (state.unlockedThemes.includes(targetTheme)) {
                         state.currentTheme = targetTheme;
-                        
                         applyThemeLayout(targetTheme);
-                        // Trigger synthetic transaction audio indicators
-                        if(audioCtx) playRetroChiptune(587.33, 'sine', true);
                     } else {
-                        alert('❌ TRANSACTION REJECTED: Insufficient Rhythm Coin balance. Keep playing Time Attack.');
+                        const themeCost = SHOP_DB[targetTheme].cost;
+                        if (state.coins >= themeCost) {
+                            state.coins -= themeCost;
+                            state.unlockedThemes.push(targetTheme);
+                            state.currentTheme = targetTheme;
+                            
+                            applyThemeLayout(targetTheme);
+                            if(audioCtx) playRetroChiptune(880.00, 'sine', true);
+                        } else {
+                            alert(`❌ INSUFFICIENT FUNDS: Need ${themeCost} Coins.`);
+                        }
                     }
-                }
-                saveStateToROM();
-                updateStatDisplays();
-                renderShopInterface();
+                    saveStateToROM();
+                    updateStatDisplays();
+                    renderShopInterface();
+                });
             });
-        });
+        }
 
         function applyThemeLayout(themeClass) {
-            document.body.className = ''; // Wipe structures
-            if (themeClass !== 'synthwave') {
-                document.body.classList.add(`theme-${themeClass}`);
-            }
+            document.body.className = '';
+            document.body.classList.add(`theme-${themeClass}`);
         }
     </script>
 </body>
