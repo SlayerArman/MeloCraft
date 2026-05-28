@@ -3,456 +3,952 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Melo Craft | Studio Edition</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
-
+    <title>MELO CRAFT - 8-Bit Sound Portrait Generator</title>
     <style>
+        /* CSS THEME CONFIGURATION SYSTEM */
         :root {
-            --bg-base: #0a0a0c;
-            --surface: #141417;
-            --surface-elevated: #1e1e24;
-            --gold: #d4af37;
-            --gold-dim: rgba(212, 175, 55, 0.3);
-            --text-main: #f0f0f0;
-            --text-muted: #888899;
-            --border: rgba(255, 255, 255, 0.08);
+            --bg-gradient: linear-gradient(135deg, #0f0c1b 0%, #05020a 100%);
+            --panel-bg: rgba(22, 16, 39, 0.7);
+            --border-glow: rgba(255, 0, 127, 0.4);
+            --accent-primary: #ff007f;
+            --accent-secondary: #00f0ff;
+            --accent-tertiary: #ffff00;
+            --text-main: #ffffff;
+            --text-muted: #8b85b1;
+            --glow-radius: 0 0 15px rgba(255, 0, 127, 0.6);
+            --font-family: 'Courier New', Courier, monospace;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        /* UNLOCKED THEME VARIANTS */
+        body.theme-matrix {
+            --bg-gradient: linear-gradient(135deg, #051607 0%, #000000 100%);
+            --panel-bg: rgba(10, 25, 12, 0.75);
+            --border-glow: rgba(0, 255, 70, 0.4);
+            --accent-primary: #00ff46;
+            --accent-secondary: #a3ff00;
+            --accent-tertiary: #00ffff;
+            --text-muted: #53945a;
+            --glow-radius: 0 0 15px rgba(0, 255, 70, 0.6);
+        }
+
+        body.theme-arcade {
+            --bg-gradient: linear-gradient(135deg, #1f1402 0%, #080500 100%);
+            --panel-bg: rgba(38, 26, 4, 0.75);
+            --border-glow: rgba(ff, a6, 0, 0.4);
+            --accent-primary: #ffa600;
+            --accent-secondary: #ff4500;
+            --accent-tertiary: #ffff00;
+            --text-muted: #aa864b;
+            --glow-radius: 0 0 15px rgba(255, 166, 0, 0.6);
+        }
+
+        body.theme-space {
+            --bg-gradient: linear-gradient(135deg, #020b1a 0%, #000207 100%);
+            --panel-bg: rgba(5, 19, 41, 0.75);
+            --border-glow: rgba(0, 140, 255, 0.4);
+            --accent-primary: #008cff;
+            --accent-secondary: #bd00ff;
+            --accent-tertiary: #00ffc4;
+            --text-muted: #5b79a7;
+            --glow-radius: 0 0 15px rgba(0, 140, 255, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
 
         body {
-            background-color: var(--bg-base);
+            background: var(--bg-gradient);
             color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        /* Premium Noise Texture */
-        body::after {
-            content: "";
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyBAMAAADsEZWCAAAAGFBMVEUAAAAAAAAAAAAAAAAAAAAAAAANg3QGAAAABnRSTlMAAAA6Yv5iGAAAAC5JREFUeF7t0AENAAAMw7D4164+B44QAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAbwHwAAABt6p1sAAAAASUVORK5CYII=');
-            opacity: 0.04;
-            pointer-events: none;
-            z-index: 100;
-        }
-
-        /* Background Visualizer Container */
-        #visualizer-layer {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .ripple {
-            position: absolute;
-            border: 1px solid var(--gold);
-            border-radius: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            animation: rippleAnim 1.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
-            pointer-events: none;
-        }
-
-        @keyframes rippleAnim {
-            0% { transform: translate(-50%, -50%) scale(0); opacity: 0.8; }
-            100% { transform: translate(-50%, -50%) scale(3); opacity: 0; }
-        }
-
-        /* Main Layout Grid */
-        .app-container {
-            position: relative;
-            z-index: 10;
+            font-family: var(--font-family);
+            min-height: 100vh;
+            overflow-x: hidden;
             display: grid;
-            grid-template-columns: 350px 1fr;
-            gap: 40px;
-            width: 90%;
-            max-width: 1000px;
-            height: 80vh;
+            grid-template-columns: 1fr 340px;
+            grid-template-rows: auto 1fr;
+            gap: 20px;
+            padding: 20px;
+            transition: all 0.4s ease;
         }
 
-        /* Left Panel: Leaderboard & Controls */
-        .side-panel {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-        }
-
-        .header h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            color: var(--gold);
-            letter-spacing: 2px;
-            margin-bottom: 5px;
-        }
-
-        .header p {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--text-muted);
-        }
-
-        .modes {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .btn {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            padding: 12px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            transition: all 0.3s ease;
-            text-align: left;
-        }
-
-        .btn:hover, .btn.active {
-            border-color: var(--gold);
-            color: var(--gold);
-            background: rgba(212, 175, 55, 0.05);
-        }
-
-        .leaderboard {
-            flex-grow: 1;
-            overflow-y: auto;
-        }
-
-        .leaderboard h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1rem;
-            color: var(--text-main);
-            margin-bottom: 15px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 10px;
-        }
-
-        .lb-entry {
+        /* HEADER SECTION */
+        header {
+            grid-column: 1 / -1;
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 20px;
             display: flex;
             justify-content: space-between;
-            font-size: 0.85rem;
-            padding: 8px 0;
-            color: var(--text-muted);
-            border-bottom: 1px solid rgba(255,255,255,0.03);
-        }
-        
-        .lb-entry.user-score {
-            color: var(--gold);
-            font-weight: 600;
-        }
-
-        /* Right Panel: Main Stage */
-        .main-stage {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            display: flex;
-            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            position: relative;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-            transition: box-shadow 0.2s;
+            box-shadow: var(--glow-radius);
         }
 
-        .stats-bar {
-            position: absolute;
-            top: 30px;
-            width: 80%;
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.85rem;
-            letter-spacing: 2px;
+        .branding h1 {
+            font-size: 28px;
+            letter-spacing: 3px;
+            color: var(--text-main);
+            text-shadow: 0 0 8px var(--accent-primary);
+        }
+
+        .branding p {
+            font-size: 12px;
             color: var(--text-muted);
-            text-transform: uppercase;
+            margin-top: 4px;
         }
 
-        .stat-value {
-            color: var(--gold);
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            display: block;
-            margin-top: 5px;
+        .global-stats {
+            display: flex;
+            gap: 30px;
         }
 
-        .display-area {
+        .stat-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 10px 20px;
+            border-radius: 8px;
             text-align: center;
         }
 
-        .note-display {
-            font-family: 'Playfair Display', serif;
-            font-size: 6rem;
-            color: var(--text-main);
-            margin-bottom: 1rem;
-            text-shadow: 0 0 40px var(--gold-dim);
-            transition: color 0.1s;
-        }
-
-        .prompt-text {
+        .stat-label {
+            font-size: 10px;
             color: var(--text-muted);
-            font-size: 0.9rem;
+            text-transform: uppercase;
             letter-spacing: 1px;
-            max-width: 300px;
-            line-height: 1.5;
+            margin-bottom: 4px;
         }
 
-        /* UI Animations */
-        @keyframes flashText {
-            0% { color: var(--gold); transform: scale(1.1); }
-            100% { color: var(--text-main); transform: scale(1); }
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--accent-secondary);
         }
-        .flash { animation: flashText 0.3s ease-out; }
+        
+        .stat-value.coins-val {
+            color: var(--accent-tertiary);
+            text-shadow: 0 0 5px var(--accent-tertiary);
+        }
 
+        /* MAIN APP AREA */
+        main {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* THE LIVE SOUND PORTRAIT CANVAS */
+        .canvas-container {
+            position: relative;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            flex-grow: 1;
+            min-height: 380px;
+            overflow: hidden;
+        }
+
+        #portraitCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* GAME MODE & TARGET INTERFACE */
+        .game-overlay {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.75);
+            border: 2px dashed var(--accent-primary);
+            padding: 15px 40px;
+            border-radius: 12px;
+            text-align: center;
+            z-index: 5;
+            pointer-events: none;
+            display: none;
+        }
+
+        .game-overlay.active {
+            display: block;
+            animation: pulse-border 2s infinite;
+        }
+
+        .target-word {
+            font-size: 36px;
+            letter-spacing: 6px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .target-word span.correct {
+            color: var(--accent-secondary);
+            text-shadow: 0 0 10px var(--accent-secondary);
+        }
+
+        .game-timer {
+            font-size: 14px;
+            color: var(--accent-primary);
+        }
+
+        /* HARDWARE SYNTH HUD */
+        .synth-hud {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 15px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .hud-module {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-secondary);
+        }
+
+        .hud-title {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .hud-data {
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        /* RETRO INTERACTIVE VISUAL KEYBOARD */
+        .keyboard-container {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .keyboard-row {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .key {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            padding: 12px 0;
+            width: 42px;
+            text-align: center;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.1s ease;
+        }
+
+        .key.space {
+            width: 240px;
+        }
+
+        .key.active-press {
+            background: var(--accent-primary);
+            color: white;
+            box-shadow: var(--glow-radius);
+            transform: scale(0.92);
+        }
+
+        /* SIDEBAR PANEL (SHOP & GAME CONTROL) */
+        aside {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .aside-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--glow-radius);
+        }
+
+        .panel-heading {
+            font-size: 16px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 8px;
+            color: var(--accent-secondary);
+            text-shadow: 0 0 5px rgba(0, 240, 255, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent-primary) 0%, #ff00c8 100%);
+            border: none;
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-family: var(--font-family);
+            cursor: pointer;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(255, 0, 127, 0.3);
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* SHOP ITEMS LAYOUT */
+        .shop-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .shop-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-details h4 {
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .item-details p {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .btn-shop {
+            background: #231b42;
+            border: 1px solid var(--accent-secondary);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-family: var(--font-family);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-shop.unlocked {
+            border-color: var(--accent-tertiary);
+            background: rgba(255, 255, 0, 0.1);
+        }
+
+        .btn-shop.equipped {
+            background: var(--accent-secondary);
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* AUDIO WARNING NOTICE */
+        .audio-prompt {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            font-size: 10px;
+            color: var(--accent-secondary);
+            background: rgba(0,0,0,0.6);
+            padding: 4px 8px;
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        /* ANIMATION DECLARATIONS */
+        @keyframes pulse-border {
+            0% { border-color: var(--accent-primary); }
+            50% { border-color: var(--accent-secondary); }
+            100% { border-color: var(--accent-primary); }
+        }
     </style>
 </head>
 <body>
 
-    <div id="visualizer-layer"></div>
-
-    <div class="app-container">
-        <div class="side-panel">
-            <div class="header">
-                <h1>Melo Craft</h1>
-                <p>Studio Interface</p>
+    <header>
+        <div class="branding">
+            <h1>MELO CRAFT</h1>
+            <p>v2.0 // Real-time 8-Bit Audio Synthesis Engine</p>
+        </div>
+        <div class="global-stats">
+            <div class="stat-box">
+                <div class="stat-label">Rhythm Coins</div>
+                <div class="stat-value coins-val" id="coinCount">0</div>
             </div>
-
-            <div class="modes">
-                <button class="btn active" id="btn-free">Free Play</button>
-                <button class="btn" id="btn-time">Time Attack</button>
+            <div class="stat-box">
+                <div class="stat-label">High Score</div>
+                <div class="stat-value" id="highScore">0</div>
             </div>
+        </div>
+    </header>
 
-            <div class="leaderboard">
-                <h3>Top Composers</h3>
-                <div id="lb-list">
+    <main>
+        <div class="canvas-container">
+            <div class="game-overlay" id="gameOverlay">
+                <div class="stat-label" style="color: var(--accent-primary);">Target Input</div>
+                <div class="target-word" id="targetWordDisplay">START</div>
+                <div class="game-timer" id="timerDisplay">Time Left: 30s</div>
+            </div>
+            
+            <canvas id="portraitCanvas"></canvas>
+            <div class="audio-prompt">⚠️ Press any key to activate synthesized audio output</div>
+        </div>
+
+        <div class="synth-hud">
+            <div class="hud-module">
+                <div class="hud-title">Note / Freq</div>
+                <div class="hud-data" id="hudFreq">--</div>
+            </div>
+            <div class="hud-module">
+                <div class="hud-title">Waveform</div>
+                <div class="hud-data" id="hudWave">--</div>
+            </div>
+            <div class="hud-module">
+                <div class="hud-title">Current Score</div>
+                <div class="hud-data" id="hudScore">0</div>
+            </div>
+            <div class="hud-module">
+                <div class="hud-title">Multiplier</div>
+                <div class="hud-data" id="hudMult">1.0x</div>
+            </div>
+        </div>
+
+        <div class="keyboard-container">
+            <div class="keyboard-row" id="row-nums">
+                <div class="key" data-key="1">1</div><div class="key" data-key="2">2</div><div class="key" data-key="3">3</div><div class="key" data-key="4">4</div><div class="key" data-key="5">5</div><div class="key" data-key="6">6</div><div class="key" data-key="7">7</div><div class="key" data-key="8">8</div><div class="key" data-key="9">9</div><div class="key" data-key="0">0</div>
+            </div>
+            <div class="keyboard-row" id="row-1">
+                <div class="key" data-key="q">Q</div><div class="key" data-key="w">W</div><div class="key" data-key="e">E</div><div class="key" data-key="r">R</div><div class="key" data-key="t">T</div><div class="key" data-key="y">Y</div><div class="key" data-key="u">U</div><div class="key" data-key="i">I</div><div class="key" data-key="o">O</div><div class="key" data-key="p">P</div>
+            </div>
+            <div class="keyboard-row" id="row-2">
+                <div class="key" data-key="a">A</div><div class="key" data-key="s">S</div><div class="key" data-key="d">D</div><div class="key" data-key="f">F</div><div class="key" data-key="g">G</div><div class="key" data-key="h">H</div><div class="key" data-key="j">J</div><div class="key" data-key="k">K</div><div class="key" data-key="l">L</div>
+            </div>
+            <div class="keyboard-row" id="row-3">
+                <div class="key" data-key="z">Z</div><div class="key" data-key="x">X</div><div class="key" data-key="c">C</div><div class="key" data-key="v">V</div><div class="key" data-key="b">B</div><div class="key" data-key="n">N</div><div class="key" data-key="m">M</div>
+            </div>
+            <div class="keyboard-row">
+                <div class="key space" data-key=" ">SPACEBAR</div>
+            </div>
+        </div>
+    </main>
+
+    <aside>
+        <div class="aside-panel">
+            <h3 class="panel-heading">Championship System</h3>
+            <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 15px; line-height: 1.4;">
+                Trigger Time Attack Mode to test typing precision. Correct matches deploy high-reward chords and optimize coin outputs.
+            </p>
+            <button class="btn-primary" id="btnStartGame">START TIME ATTACK</button>
+        </div>
+
+        <div class="aside-panel" style="flex-grow: 1;">
+            <h3 class="panel-heading">Visual Theme ROMs</h3>
+            <div class="shop-list">
+                <div class="shop-item">
+                    <div class="item-details">
+                        <h4>Neon Synthwave</h4>
+                        <p>Stock system config</p>
                     </div>
+                    <button class="btn-shop equipped" data-theme="synthwave" id="shop-synthwave">EQUIPPED</button>
+                </div>
+                <div class="shop-item">
+                    <div class="item-details">
+                        <h4>Matrix Overdrive</h4>
+                        <p>Cost: 50 Coins</p>
+                    </div>
+                    <button class="btn-shop" data-theme="matrix" id="shop-matrix">BUY 50</button>
+                </div>
+                <div class="shop-item">
+                    <div class="item-details">
+                        <h4>Arcade Gold</h4>
+                        <p>Cost: 120 Coins</p>
+                    </div>
+                    <button class="btn-shop" data-theme="arcade" id="shop-arcade">BUY 120</button>
+                </div>
+                <div class="shop-item">
+                    <div class="item-details">
+                        <h4>Deep Space</h4>
+                        <p>Cost: 250 Coins</p>
+                    </div>
+                    <button class="btn-shop" data-theme="space" id="shop-space">BUY 250</button>
+                </div>
             </div>
         </div>
-
-        <div class="main-stage" id="stage">
-            <div class="stats-bar">
-                <div>Score <span class="stat-value" id="score">0</span></div>
-                <div>Time <span class="stat-value" id="timer">--</span></div>
-            </div>
-
-            <div class="display-area">
-                <div class="note-display" id="main-display">-</div>
-                <div class="prompt-text" id="sub-display">Engage the home row keys (A-L) to begin synthesis.</div>
-            </div>
-        </div>
-    </div>
+    </aside>
 
     <script>
-        // --- 1. Audio Engine & Scale Mapping ---
-        let audioCtx;
-        // Pentatonic Scale for beautiful, cohesive sounds
-        const keyboardMap = {
-            'a': 261.63, 's': 293.66, 'd': 329.63, 'f': 392.00, 'g': 440.00, 
-            'h': 523.25, 'j': 587.33, 'k': 659.25, 'l': 783.99
-        };
-        const validKeys = Object.keys(keyboardMap);
-
-        function playNote(freq) {
-            if (!audioCtx) audioCtx = new AudioContext();
-            
-            // Create synthesis chain
-            const osc = audioCtx.createOscillator();
-            const gainNode = audioCtx.createGain();
-            
-            osc.type = 'sine'; // Premium soft sound
-            osc.frequency.value = freq;
-            
-            // Studio envelope (smooth attack and release)
-            gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
-            gainNode.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 0.05);
-            gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.5);
-            
-            osc.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
-            
-            osc.start();
-            osc.stop(audioCtx.currentTime + 1.5);
-        }
-
-        // --- 2. Visual Engine ---
-        const visualLayer = document.getElementById('visualizer-layer');
-        const mainDisplay = document.getElementById('main-display');
-        const stage = document.getElementById('stage');
-
-        function createRipple() {
-            const ripple = document.createElement('div');
-            ripple.classList.add('ripple');
-            // Randomize position slightly around the center
-            const x = 50 + (Math.random() * 20 - 10);
-            const y = 50 + (Math.random() * 20 - 10);
-            ripple.style.left = `${x}%`;
-            ripple.style.top = `${y}%`;
-            
-            // Randomize size
-            const size = 100 + Math.random() * 200;
-            ripple.style.width = `${size}px`;
-            ripple.style.height = `${size}px`;
-
-            visualLayer.appendChild(ripple);
-            
-            // Cleanup DOM
-            setTimeout(() => { ripple.remove(); }, 1500);
-        }
-
-        // --- 3. Game State & Logic ---
-        let mode = 'free'; // 'free' or 'time'
-        let score = 0;
-        let timeLeft = 0;
-        let timerInterval = null;
-        let targetKey = null;
-
-        const scoreEl = document.getElementById('score');
-        const timerEl = document.getElementById('timer');
-        const subDisplay = document.getElementById('sub-display');
-        
-        // Leaderboard Array
-        let leaderboard = [
-            { name: "S. Rachmaninoff", score: 4500 },
-            { name: "Hans. Z", score: 3820 },
-            { name: "C. Debussy", score: 2900 },
-            { name: "Guest_849", score: 1240 },
-            { name: "L. Beethoven", score: 850 }
+        // WORD DICTIONARY GENERATOR FOR SPEED & ACCURACY GAME RUNTIME
+        const GAME_WORDS = [
+            'SYNTH', 'WAVE', 'AUDIO', 'MELODY', 'PORTRAIT', 'CHIPTUNE', 
+            'BEAT', '8BIT', 'RHYTHM', 'OCTAVE', 'OSCILLATOR', 'GLITCH', 
+            'MATRIX', 'CYBER', 'ARCADE', 'CRAFT', 'PENTATONIC', 'CONTEXT'
         ];
 
-        function updateLeaderboard() {
-            const lbList = document.getElementById('lb-list');
-            lbList.innerHTML = '';
-            
-            // Sort highest to lowest
-            let sorted = [...leaderboard].sort((a, b) => b.score - a.score);
-            // Keep top 6
-            sorted = sorted.slice(0, 6);
+        // STRICT PENTATONIC AUDIO CHANNELS FOR CONSTANT DIATONIC HARMONY
+        // Formulated mathematically to reflect exact Hz parameters of retro sound processors
+        const PENTATONIC_SCALE = [
+            130.81, 146.83, 164.81, 196.00, 220.00, // Octave 3 (Bass/Mids)
+            261.63, 293.66, 329.63, 392.00, 440.00, // Octave 4 (Melody Lead)
+            523.25, 587.33, 659.25, 783.99, 880.00, // Octave 5 (High Lead)
+            1046.50, 1174.66, 1318.51, 1567.98, 1760.00 // Octave 6 (Chimes)
+        ];
 
-            sorted.forEach(entry => {
-                const div = document.createElement('div');
-                div.className = `lb-entry ${entry.name === 'YOU' ? 'user-score' : ''}`;
-                div.innerHTML = `<span>${entry.name}</span><span>${entry.score}</span>`;
-                lbList.appendChild(div);
-            });
-        }
-        updateLeaderboard(); // Init UI
+        // CENTRAL RUNTIME LOCAL STORAGE EMULATOR STATE
+        let state = {
+            coins: 0,
+            highScore: 0,
+            unlockedThemes: ['synthwave'],
+            currentTheme: 'synthwave'
+        };
 
-        function setTargetKey() {
-            targetKey = validKeys[Math.floor(Math.random() * validKeys.length)];
-            mainDisplay.innerText = targetKey.toUpperCase();
-            subDisplay.innerText = "Match the note quickly!";
-        }
+        // SHOP ARTIFACT TRANSACTION DATABASE
+        const SHOP_DB = {
+            matrix: { cost: 50, label: 'Matrix Overdrive' },
+            arcade: { cost: 120, label: 'Arcade Gold' },
+            space: { cost: 250, label: 'Deep Space' }
+        };
 
-        function endGame() {
-            clearInterval(timerInterval);
-            targetKey = null;
-            mainDisplay.innerText = "END";
-            subDisplay.innerText = `Session complete. Final Score: ${score}`;
-            
-            // Add to leaderboard if it's > 0
-            if (score > 0) {
-                leaderboard.push({ name: "YOU", score: score });
-                updateLeaderboard();
+        // AUDIO ENGINE MANAGEMENT HARDWARE POINTERS
+        let audioCtx = null;
+        
+        // MINI GAME VARIABLE CONTROLLER STATE
+        let gameActive = false;
+        let gameScore = 0;
+        let gameTimeLeft = 30;
+        let gameInterval = null;
+        let currentTargetWord = '';
+        let currentInputIndex = 0;
+        let scoreMultiplier = 1.0;
+
+        // CANVAS GRAPHICS VISUAL ENGINE INITIALIZATION
+        const canvas = document.getElementById('portraitCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        // INITIALIZATION AND REGISTRATION LIFECYCLE
+        window.addEventListener('DOMContentLoaded', () => {
+            loadStateFromROM();
+            setupCanvasSize();
+            animateCanvasLoop();
+            renderShopInterface();
+            applyThemeLayout(state.currentTheme);
+        });
+
+        window.addEventListener('resize', setupCanvasSize);
+
+        // PERSISTENCE ENGINE ACCESS LAYER (LOCAL STORAGE)
+        function loadStateFromROM() {
+            if (localStorage.getItem('melocraft_coins')) {
+                state.coins = parseInt(localStorage.getItem('melocraft_coins')) || 0;
+                state.highScore = parseInt(localStorage.getItem('melocraft_highScore')) || 0;
+                state.unlockedThemes = JSON.parse(localStorage.getItem('melocraft_themes')) || ['synthwave'];
+                state.currentTheme = localStorage.getItem('melocraft_currentTheme') || 'synthwave';
+            } else {
+                saveStateToROM(); // Write defaults
             }
-            
-            // Reset to allow replay
-            document.getElementById('btn-time').innerText = "Play Again";
+            updateStatDisplays();
         }
 
-        // --- 4. Inputs & Controls ---
-        window.addEventListener('keydown', (e) => {
-            const key = e.key.toLowerCase();
-            if (!keyboardMap[key]) return; // Ignore invalid keys
+        function saveStateToROM() {
+            localStorage.setItem('melocraft_coins', state.coins);
+            localStorage.setItem('melocraft_highScore', state.highScore);
+            localStorage.setItem('melocraft_themes', JSON.stringify(state.unlockedThemes));
+            localStorage.setItem('melocraft_currentTheme', state.currentTheme);
+        }
 
-            // Audio & Visuals
-            playNote(keyboardMap[key]);
-            createRipple();
-            
-            // Stage pulse effect
-            stage.style.boxShadow = "0 0 50px rgba(212, 175, 55, 0.15)";
-            setTimeout(() => { stage.style.boxShadow = "0 20px 40px rgba(0,0,0,0.5)"; }, 200);
+        function updateStatDisplays() {
+            document.getElementById('coinCount').textContent = Math.floor(state.coins);
+            document.getElementById('highScore').textContent = state.highScore;
+        }
 
-            if (mode === 'free') {
-                mainDisplay.innerText = key.toUpperCase();
-                // Add minor formatting animation
-                mainDisplay.classList.remove('flash');
-                void mainDisplay.offsetWidth; // trigger reflow
-                mainDisplay.classList.add('flash');
-                
-                score += 10;
-                scoreEl.innerText = score;
-            } 
+        // CANVAS HANDLING ARCHITECTURE
+        function setupCanvasSize() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+        }
+
+        // GENERATIVE DOM AND GRAPHICS VISUAL ENGINE LOOP
+        function animateCanvasLoop() {
+            // Apply slight trace alpha decay to produce dynamic trails
+            ctx.fillStyle = 'rgba(10, 6, 20, 0.15)';
+            // Dynamic theme tracing color interpolation overrides
+            if (state.currentTheme === 'matrix') ctx.fillStyle = 'rgba(0, 5, 1, 0.15)';
+            if (state.currentTheme === 'arcade') ctx.fillStyle = 'rgba(15, 10, 0, 0.15)';
+            if (state.currentTheme === 'space') ctx.fillStyle = 'rgba(2, 5, 15, 0.15)';
             
-            else if (mode === 'time') {
-                if (key === targetKey) {
-                    score += 50;
-                    scoreEl.innerText = score;
-                    
-                    mainDisplay.classList.remove('flash');
-                    void mainDisplay.offsetWidth;
-                    mainDisplay.classList.add('flash');
-                    
-                    setTargetKey(); // Get next target
-                } else {
-                    // Penalty for wrong key
-                    score = Math.max(0, score - 20);
-                    scoreEl.innerText = score;
-                    stage.style.boxShadow = "0 0 50px rgba(255, 0, 0, 0.1)"; // Red flash
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Render and decay active audio visual particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                let p = particles[i];
+                p.radius += p.velocity;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
                 }
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = p.color;
+                
+                if (p.style === 'ring') {
+                    ctx.strokeStyle = p.color;
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.stroke();
+                } else {
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius * 0.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animateCanvasLoop);
+        }
+
+        function deployVisualParticle(keyStr, type) {
+            // Calculate spatial anchor point coordinates based on keyboard row locations
+            let x = Math.random() * canvas.width;
+            let y = Math.random() * canvas.height;
+            
+            // Map keys to specific programmatic regions if found on screen keyboard elements
+            const visualKeyNode = document.querySelector(`.key[data-key="${keyStr.toLowerCase()}"]`);
+            if (visualKeyNode) {
+                const rect = visualKeyNode.getBoundingClientRect();
+                const containerRect = canvas.getBoundingClientRect();
+                x = (rect.left + rect.width / 2) - containerRect.left;
+                y = containerRect.height - 40 + (Math.random() * 20 - 10);
+            }
+
+            // Determine accent colors dynamically derived from system variables
+            const styles = getComputedStyle(document.body);
+            const col1 = styles.getPropertyValue('--accent-primary').trim();
+            const col2 = styles.getPropertyValue('--accent-secondary').trim();
+            const col3 = styles.getPropertyValue('--accent-tertiary').trim();
+            const chosenColor = [col1, col2, col3][Math.floor(Math.random() * 3)];
+
+            // Deploy Primary Expansive Waves
+            particles.push({
+                x: x,
+                y: y,
+                radius: 5,
+                velocity: Math.random() * 3 + 2,
+                alpha: 1.0,
+                decay: Math.random() * 0.02 + 0.015,
+                color: chosenColor,
+                style: 'ring'
+            });
+
+            // Deploy Secondary Retro Particle Flares
+            for(let k=0; k<5; k++){
+                particles.push({
+                    x: x,
+                    y: y - (type === 'sawtooth' ? Math.random() * 80 : 0),
+                    radius: Math.random() * 4 + 2,
+                    velocity: Math.random() * 4 + 1,
+                    alpha: 1.0,
+                    decay: Math.random() * 0.04 + 0.02,
+                    color: chosenColor,
+                    style: 'dot'
+                });
+            }
+        }
+
+        // WEB AUDIO API SIGNAL FLOW GENERATOR (8-BIT SYNTHESIS ENGINE)
+        function initAudioEngine() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playRetroChiptune(freq, waveType, isBonusChord = false) {
+            initAudioEngine();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+
+            if (isBonusChord) {
+                // Deploys a rapid 3-note arpeggiated sound cluster emulating old NES architecture
+                const notes = [freq, freq * 1.25, freq * 1.5, freq * 2.0];
+                notes.forEach((f, idx) => {
+                    executeOscillatorPipeline(f, waveType, now + (idx * 0.04), 0.15);
+                });
+            } else {
+                // Execute standard freestyle sound node pipeline
+                executeOscillatorPipeline(freq, waveType, now, 0.25);
+            }
+        }
+
+        function executeOscillatorPipeline(freq, waveType, startTime, duration) {
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc.type = waveType;
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            // Genuine 8-bit vibrato envelope logic injection
+            if(waveType === 'sawtooth' || waveType === 'square') {
+                osc.frequency.setValueAtTime(freq, startTime);
+                osc.frequency.linearRampToValueAtTime(freq * 1.01, startTime + duration * 0.2);
+                osc.frequency.linearRampToValueAtTime(freq * 0.99, startTime + duration * 0.5);
+                osc.frequency.linearRampToValueAtTime(freq, startTime + duration);
+            }
+
+            // Gating amplification stage config
+            gainNode.gain.setValueAtTime(0, startTime);
+            gainNode.gain.linearRampToValueAtTime(0.18, startTime + 0.01); 
+            gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+        }
+
+        // HARDWARE RECEPTACLE LOGIC FOR INTERACTIVE KEYBOARD
+        window.addEventListener('keydown', (e) => {
+            // Avoid text intercept loops if typing fields expand in updates
+            if (e.repeat) return;
+
+            const keyStr = e.key.toLowerCase();
+            const keyCharStr = e.key;
+
+            // Extract alphanumeric coordinates safely
+            if ((keyStr >= 'a' && keyStr <= 'z') || (keyStr >= '0' && keyStr <= '9') || keyStr === ' ') {
+                processActiveKeystroke(keyStr);
             }
         });
 
-        // Mode Switching
-        document.getElementById('btn-free').addEventListener('click', (e) => {
-            mode = 'free';
-            document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
-            e.target.classList.add('active');
-            
-            clearInterval(timerInterval);
-            score = 0; scoreEl.innerText = score;
-            timerEl.innerText = '--';
-            targetKey = null;
-            mainDisplay.innerText = '-';
-            subDisplay.innerText = "Engage the home row keys (A-L) to begin synthesis.";
+        function processActiveKeystroke(keyStr) {
+            // Trigger visual glow mapping engine on HUD
+            const visualKey = document.querySelector(`.key[data-key="${keyStr}"]`);
+            if (visualKey) {
+                visualKey.classList.add('active-press');
+                setTimeout(() => visualKey.classList.remove('active-press'), 120);
+            }
+
+            // Compute exact synthesizer structural parameters based on mapped keyboard arrays
+            // Hash layout transforms input to scale index space deterministically
+            const charCodeSum = keyStr.charCodeAt(0) || 32;
+            const targetScaleIndex = charCodeSum % PENTATONIC_SCALE.length;
+            const frequency = PENTATONIC_SCALE[targetScaleIndex];
+
+            // Waveform routing based on mechanical rows configuration
+            let waveType = 'sine';
+            if ('qwertyuiop'.includes(keyStr)) waveType = 'sawtooth';
+            else if ('asdfghjkl'.includes(keyStr)) waveType = 'square';
+            else if ('zxcvbnm'.includes(keyStr)) waveType = 'triangle';
+            else waveType = 'sine';
+
+            // Telemetry updates
+            document.getElementById('hudFreq').textContent = `${keyStr.toUpperCase()} (${Math.floor(frequency)}Hz)`;
+            document.getElementById('hudWave').textContent = waveType.toUpperCase();
+
+            let isWordCompletionBonus = false;
+
+            // MINI-GAME ENGINE VALIDATION LOGIC BLOCK
+            if (gameActive) {
+                const activeTargetChar = currentTargetWord[currentInputIndex].toLowerCase();
+                if (keyStr === activeTargetChar) {
+                    currentInputIndex++;
+                    gameScore += Math.floor(10 * scoreMultiplier);
+                    state.coins += 1 * scoreMultiplier;
+                    scoreMultiplier = Math.min(scoreMultiplier + 0.1, 4.0);
+                    
+                    // Render string matching alterations live
+                    renderTargetWordString();
+
+                    // Evaluate matching accuracy completion metrics
+                    if (currentInputIndex >= currentTargetWord.length) {
+                        gameScore += 100;
+                        state.coins += 15;
+                        isWordCompletionBonus = true;
+                        generateNewTargetWord();
+                    }
+                } else {
+                    // Impose penalty mechanics on mismatch criteria
+                    scoreMultiplier = 1.0;
+                    gameScore = Math.max(0, gameScore - 5);
+                }
+                
+                // Update interface panel displays immediately
+                document.getElementById('hudScore').textContent = gameScore;
+                document.getElementById('hudMult').textContent = `${scoreMultiplier.toFixed(1)}x`;
+                updateStatDisplays();
+                saveStateToROM();
+            }
+
+            // Fire real-time visual array elements and trigger acoustic nodes
+            deployVisualParticle(keyStr, waveType);
+            playRetroChiptune(frequency, waveType, isWordCompletionBonus);
+        }
+
+        // CHAMPIONSHIP GAME MODE ENGINE
+        document.getElementById('btnStartGame').addEventListener('click', () => {
+            initAudioEngine();
+            startGameRuntime();
         });
 
-        document.getElementById('btn-time').addEventListener('click', (e) => {
-            mode = 'time';
-            document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
-            e.target.classList.add('active');
-            e.target.innerText = "Time Attack"; // Reset text if it was "Play again"
+        function startGameRuntime() {
+            gameActive = true;
+            gameScore = 0;
+            gameTimeLeft = 30;
+            scoreMultiplier = 1.0;
+            document.getElementById('hudScore').textContent = '0';
+            document.getElementById('hudMult').textContent = '1.0x';
+            document.getElementById('btnStartGame').disabled = true;
+            document.getElementById('gameOverlay').classList.add('active');
             
-            // Reset Game
-            score = 0; scoreEl.innerText = score;
-            timeLeft = 30; timerEl.innerText = `${timeLeft}s`;
-            
-            setTargetKey();
+            generateNewTargetWord();
 
-            clearInterval(timerInterval);
-            timerInterval = setInterval(() => {
-                timeLeft--;
-                timerEl.innerText = `${timeLeft}s`;
-                if (timeLeft <= 0) {
-                    endGame();
+            gameInterval = setInterval(() => {
+                gameTimeLeft--;
+                document.getElementById('timerDisplay').textContent = `Time Left: ${gameTimeLeft}s`;
+
+                if (gameTimeLeft <= 0) {
+                    endGameRuntime();
                 }
             }, 1000);
+        }
+
+        function generateNewTargetWord() {
+            const index = Math.floor(Math.random() * GAME_WORDS.length);
+            currentTargetWord = GAME_WORDS[index];
+            currentInputIndex = 0;
+            renderTargetWordString();
+        }
+
+        function renderTargetWordString() {
+            const container = document.getElementById('targetWordDisplay');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < currentTargetWord.length; i++) {
+                const span = document.createElement('span');
+                span.textContent = currentTargetWord[i];
+                if (i < currentInputIndex) {
+                    span.classList.add('correct');
+                }
+                container.appendChild(span);
+            }
+        }
+
+        function endGameRuntime() {
+            clearInterval(gameInterval);
+            gameActive = false;
+            document.getElementById('gameOverlay').classList.remove('active');
+            document.getElementById('btnStartGame').disabled = false;
+
+            // Parse and record performance metadata to device local storage config
+            if (gameScore > state.highScore) {
+                state.highScore = gameScore;
+                alert(`🎮 MULTIPLIER MAXED! New Local High Score Secured: ${gameScore} PTS`);
+            } else {
+                alert(`🏁 TIME EXPIRED! Run Total: ${gameScore} PTS. Keep practicing rhythm precision.`);
+            }
+            
+            saveStateToROM();
+            updateStatDisplays();
+        }
+
+        // COSMETIC THEME SHOP MANAGER MODULE
+        function renderShopInterface() {
+            Object.keys(SHOP_DB).forEach(themeId => {
+                const btn = document.getElementById(`shop-${themeId}`);
+                if (!btn) return;
+
+                if (state.unlockedThemes.includes(themeId)) {
+                    if (state.currentTheme === themeId) {
+                        btn.textContent = 'EQUIPPED';
+                        btn.className = 'btn-shop equipped';
+                    } else {
+                        btn.textContent = 'EQUIP';
+                        btn.className = 'btn-shop unlocked';
+                    }
+                } else {
+                    btn.textContent = `BUY ${SHOP_DB[themeId].cost}`;
+                    btn.className = 'btn-shop';
+                }
+            });
+        }
+
+        document.querySelectorAll('.btn-shop').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const targetTheme = e.target.getAttribute('data-theme');
+                
+                if (state.unlockedThemes.includes(targetTheme)) {
+                    // Handle simple theme transformation routing
+                    state.currentTheme = targetTheme;
+                    applyThemeLayout(targetTheme);
+                } else {
+                    // Run rigorous transaction sequence evaluations
+                    const themeCost = SHOP_DB[targetTheme].cost;
+                    if (state.coins >= themeCost) {
+                        state.coins -= themeCost;
+                        state.unlockedThemes.push(targetTheme);
+                        state.currentTheme = targetTheme;
+                        
+                        applyThemeLayout(targetTheme);
+                        // Trigger synthetic transaction audio indicators
+                        if(audioCtx) playRetroChiptune(587.33, 'sine', true);
+                    } else {
+                        alert('❌ TRANSACTION REJECTED: Insufficient Rhythm Coin balance. Keep playing Time Attack.');
+                    }
+                }
+                saveStateToROM();
+                updateStatDisplays();
+                renderShopInterface();
+            });
         });
+
+        function applyThemeLayout(themeClass) {
+            document.body.className = ''; // Wipe structures
+            if (themeClass !== 'synthwave') {
+                document.body.classList.add(`theme-${themeClass}`);
+            }
+        }
     </script>
 </body>
 </html>
