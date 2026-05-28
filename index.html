@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melo Craft | Studio Edition</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-base: #0a0a0c;
+            --surface: #141417;
+            --surface-elevated: #1e1e24;
+            --gold: #d4af37;
+            --gold-dim: rgba(212, 175, 55, 0.3);
+            --text-main: #f0f0f0;
+            --text-muted: #888899;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Premium Noise Texture */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyBAMAAADsEZWCAAAAGFBMVEUAAAAAAAAAAAAAAAAAAAAAAAANg3QGAAAABnRSTlMAAAA6Yv5iGAAAAC5JREFUeF7t0AENAAAMw7D4164+B44QAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAbwHwAAABt6p1sAAAAASUVORK5CYII=');
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Background Visualizer Container */
+        #visualizer-layer {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .ripple {
+            position: absolute;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            animation: rippleAnim 1.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+            pointer-events: none;
+        }
+
+        @keyframes rippleAnim {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0.8; }
+            100% { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+        }
+
+        /* Main Layout Grid */
+        .app-container {
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 40px;
+            width: 90%;
+            max-width: 1000px;
+            height: 80vh;
+        }
+
+        /* Left Panel: Leaderboard & Controls */
+        .side-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+        }
+
+        .modes {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 12px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .btn:hover, .btn.active {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .leaderboard {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .leaderboard h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .lb-entry {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            padding: 8px 0;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        
+        .lb-entry.user-score {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Right Panel: Main Stage */
+        .main-stage {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            transition: box-shadow 0.2s;
+        }
+
+        .stats-bar {
+            position: absolute;
+            top: 30px;
+            width: 80%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .display-area {
+            text-align: center;
+        }
+
+        .note-display {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 40px var(--gold-dim);
+            transition: color 0.1s;
+        }
+
+        .prompt-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            max-width: 300px;
+            line-height: 1.5;
+        }
+
+        /* UI Animations */
+        @keyframes flashText {
+            0% { color: var(--gold); transform: scale(1.1); }
+            100% { color: var(--text-main); transform: scale(1); }
+        }
+        .flash { animation: flashText 0.3s ease-out; }
+
+    </style>
+</head>
+<body>
+
+    <div id="visualizer-layer"></div>
+
+    <div class="app-container">
+        <div class="side-panel">
+            <div class="header">
+                <h1>Melo Craft</h1>
+                <p>Studio Interface</p>
+            </div>
+
+            <div class="modes">
+                <button class="btn active" id="btn-free">Free Play</button>
+                <button class="btn" id="btn-time">Time Attack</button>
+            </div>
+
+            <div class="leaderboard">
+                <h3>Top Composers</h3>
+                <div id="lb-list">
+                    </div>
+            </div>
+        </div>
+
+        <div class="main-stage" id="stage">
+            <div class="stats-bar">
+                <div>Score <span class="stat-value" id="score">0</span></div>
+                <div>Time <span class="stat-value" id="timer">--</span></div>
+            </div>
+
+            <div class="display-area">
+                <div class="note-display" id="main-display">-</div>
+                <div class="prompt-text" id="sub-display">Engage the home row keys (A-L) to begin synthesis.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Audio Engine & Scale Mapping ---
+        let audioCtx;
+        // Pentatonic Scale for beautiful, cohesive sounds
+        const keyboardMap = {
+            'a': 261.63, 's': 293.66, 'd': 329.63, 'f': 392.00, 'g': 440.00, 
+            'h': 523.25, 'j': 587.33, 'k': 659.25, 'l': 783.99
+        };
+        const validKeys = Object.keys(keyboardMap);
+
+        function playNote(freq) {
+            if (!audioCtx) audioCtx = new AudioContext();
+            
+            // Create synthesis chain
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            osc.type = 'sine'; // Premium soft sound
+            osc.frequency.value = freq;
+            
+            // Studio envelope (smooth attack and release)
+            gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+            gainNode.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 0.05);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.5);
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.5);
+        }
+
+        // --- 2. Visual Engine ---
+        const visualLayer = document.getElementById('visualizer-layer');
+        const mainDisplay = document.getElementById('main-display');
+        const stage = document.getElementById('stage');
+
+        function createRipple() {
+            const ripple = document.createElement('div');
+            ripple.classList.add('ripple');
+            // Randomize position slightly around the center
+            const x = 50 + (Math.random() * 20 - 10);
+            const y = 50 + (Math.random() * 20 - 10);
+            ripple.style.left = `${x}%`;
+            ripple.style.top = `${y}%`;
+            
+            // Randomize size
+            const size = 100 + Math.random() * 200;
+            ripple.style.width = `${size}px`;
+            ripple.style.height = `${size}px`;
+
+            visualLayer.appendChild(ripple);
+            
+            // Cleanup DOM
+            setTimeout(() => { ripple.remove(); }, 1500);
+        }
+
+        // --- 3. Game State & Logic ---
+        let mode = 'free'; // 'free' or 'time'
+        let score = 0;
+        let timeLeft = 0;
+        let timerInterval = null;
+        let targetKey = null;
+
+        const scoreEl = document.getElementById('score');
+        const timerEl = document.getElementById('timer');
+        const subDisplay = document.getElementById('sub-display');
+        
+        // Leaderboard Array
+        let leaderboard = [
+            { name: "S. Rachmaninoff", score: 4500 },
+            { name: "Hans. Z", score: 3820 },
+            { name: "C. Debussy", score: 2900 },
+            { name: "Guest_849", score: 1240 },
+            { name: "L. Beethoven", score: 850 }
+        ];
+
+        function updateLeaderboard() {
+            const lbList = document.getElementById('lb-list');
+            lbList.innerHTML = '';
+            
+            // Sort highest to lowest
+            let sorted = [...leaderboard].sort((a, b) => b.score - a.score);
+            // Keep top 6
+            sorted = sorted.slice(0, 6);
+
+            sorted.forEach(entry => {
+                const div = document.createElement('div');
+                div.className = `lb-entry ${entry.name === 'YOU' ? 'user-score' : ''}`;
+                div.innerHTML = `<span>${entry.name}</span><span>${entry.score}</span>`;
+                lbList.appendChild(div);
+            });
+        }
+        updateLeaderboard(); // Init UI
+
+        function setTargetKey() {
+            targetKey = validKeys[Math.floor(Math.random() * validKeys.length)];
+            mainDisplay.innerText = targetKey.toUpperCase();
+            subDisplay.innerText = "Match the note quickly!";
+        }
+
+        function endGame() {
+            clearInterval(timerInterval);
+            targetKey = null;
+            mainDisplay.innerText = "END";
+            subDisplay.innerText = `Session complete. Final Score: ${score}`;
+            
+            // Add to leaderboard if it's > 0
+            if (score > 0) {
+                leaderboard.push({ name: "YOU", score: score });
+                updateLeaderboard();
+            }
+            
+            // Reset to allow replay
+            document.getElementById('btn-time').innerText = "Play Again";
+        }
+
+        // --- 4. Inputs & Controls ---
+        window.addEventListener('keydown', (e) => {
+            const key = e.key.toLowerCase();
+            if (!keyboardMap[key]) return; // Ignore invalid keys
+
+            // Audio & Visuals
+            playNote(keyboardMap[key]);
+            createRipple();
+            
+            // Stage pulse effect
+            stage.style.boxShadow = "0 0 50px rgba(212, 175, 55, 0.15)";
+            setTimeout(() => { stage.style.boxShadow = "0 20px 40px rgba(0,0,0,0.5)"; }, 200);
+
+            if (mode === 'free') {
+                mainDisplay.innerText = key.toUpperCase();
+                // Add minor formatting animation
+                mainDisplay.classList.remove('flash');
+                void mainDisplay.offsetWidth; // trigger reflow
+                mainDisplay.classList.add('flash');
+                
+                score += 10;
+                scoreEl.innerText = score;
+            } 
+            
+            else if (mode === 'time') {
+                if (key === targetKey) {
+                    score += 50;
+                    scoreEl.innerText = score;
+                    
+                    mainDisplay.classList.remove('flash');
+                    void mainDisplay.offsetWidth;
+                    mainDisplay.classList.add('flash');
+                    
+                    setTargetKey(); // Get next target
+                } else {
+                    // Penalty for wrong key
+                    score = Math.max(0, score - 20);
+                    scoreEl.innerText = score;
+                    stage.style.boxShadow = "0 0 50px rgba(255, 0, 0, 0.1)"; // Red flash
+                }
+            }
+        });
+
+        // Mode Switching
+        document.getElementById('btn-free').addEventListener('click', (e) => {
+            mode = 'free';
+            document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            
+            clearInterval(timerInterval);
+            score = 0; scoreEl.innerText = score;
+            timerEl.innerText = '--';
+            targetKey = null;
+            mainDisplay.innerText = '-';
+            subDisplay.innerText = "Engage the home row keys (A-L) to begin synthesis.";
+        });
+
+        document.getElementById('btn-time').addEventListener('click', (e) => {
+            mode = 'time';
+            document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            e.target.innerText = "Time Attack"; // Reset text if it was "Play again"
+            
+            // Reset Game
+            score = 0; scoreEl.innerText = score;
+            timeLeft = 30; timerEl.innerText = `${timeLeft}s`;
+            
+            setTargetKey();
+
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerEl.innerText = `${timeLeft}s`;
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
